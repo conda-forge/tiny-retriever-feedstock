@@ -1,13 +1,13 @@
 {% set name = "tiny-retriever" %}
-{% set version = "0.3.0" %}
+{% set version = "0.4.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/tiny_retriever-{{ version }}.tar.gz
-  sha256: 27fc3e11796ad696ecb7153f96ebeda5ad29d57147ba9fdadad9d53fca3e2d1c
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/tiny_retriever-{{ version }}.tar.gz
+  sha256: bc786e0f0baaa0a6b5139ea0d56a5b0e3cee3ccd4e37c1ae63bc097e1b27de9a
 
 build:
   noarch: python
