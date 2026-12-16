@@ -1,46 +1,48 @@
-{% set name = "tiny-retriever" %}
-{% set version = "0.5.0" %}
+schema_version: 1
+
+context:
+  version: "0.5.0"
+  python_min: "3.12"
 
 package:
-  name: {{ name|lower }}
-  version: {{ version }}
+  name: tiny-retriever
+  version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/tiny_retriever-{{ version }}.tar.gz
+  url: https://pypi.org/packages/source/t/tiny-retriever/tiny_retriever-${{ version }}.tar.gz
   sha256: 3c5bf3cd7edc22cd247e8c40cc2e3001ff2481706e0f49acc4deb4989da56b63
 
 build:
-  noarch: python
-  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python ${{ python_min }}.*
     - hatch-vcs
     - hatchling
     - pip
   run:
-    - python >={{ python_min }}
+    - python >=${{ python_min }}
     - aiofiles
     - aiohttp >=3.8.6
 
-test:
-  imports:
-    - tiny_retriever
-  commands:
-    - pip check
-  requires:
-    - pip
-    - python {{ python_min }}
+tests:
+  - python:
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+      imports:
+        - tiny_retriever
+      pip_check: true
 
 about:
-  summary: A synchronous wrapper for AIOHTTP
+  summary: Asyncronous web requests made easy
   license: MIT
   license_file: LICENSE
-  home: https://tiny-retriever.readthedocs.io
-  doc_url: https://tiny-retriever.readthedocs.io
-  dev_url: https://github.com/cheginit/tiny-retriever
+  homepage: https://cheginit.github.io/tiny-retriever
+  documentation: https://cheginit.github.io/tiny-retriever
 
 extra:
   recipe-maintainers:
