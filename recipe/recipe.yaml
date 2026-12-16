@@ -25,8 +25,10 @@ requirements:
     - pip
   run:
     - python >=${{ python_min }}
-    - aiofiles
-    - aiohttp >=3.8.6
+    - aiofiles >=0.8
+    - aiohttp >=3.9
+    - multidict >=6.0.5
+    - yarl >=1.9.3
 
 tests:
   - python:
@@ -38,11 +40,12 @@ tests:
       pip_check: true
 
 about:
-  summary: Asyncronous web requests made easy
+  summary: Asynchronous web requests made easy
   license: MIT
   license_file: LICENSE
   homepage: https://cheginit.github.io/tiny-retriever
   documentation: https://cheginit.github.io/tiny-retriever
+  repository: https://github.com/cheginit/tiny-retriever
 
 extra:
   recipe-maintainers:
