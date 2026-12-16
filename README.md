@@ -3,15 +3,15 @@ About tiny-retriever-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/tiny-retriever-feedstock/blob/main/LICENSE.txt)
 
-Home: https://tiny-retriever.readthedocs.io
+Home: https://cheginit.github.io/tiny-retriever
 
 Package license: MIT
 
-Summary: A synchronous wrapper for AIOHTTP
+Summary: Asynchronous web requests made easy
 
 Development: https://github.com/cheginit/tiny-retriever
 
-Documentation: https://tiny-retriever.readthedocs.io
+Documentation: https://cheginit.github.io/tiny-retriever
 
 Current build status
 ====================

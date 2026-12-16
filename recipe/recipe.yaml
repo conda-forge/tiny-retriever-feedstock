@@ -1,0 +1,52 @@
+schema_version: 1
+
+context:
+  version: "0.5.0"
+  python_min: "3.12"
+
+package:
+  name: tiny-retriever
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/tiny-retriever/tiny_retriever-${{ version }}.tar.gz
+  sha256: 3c5bf3cd7edc22cd247e8c40cc2e3001ff2481706e0f49acc4deb4989da56b63
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatch-vcs
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - aiofiles >=0.8
+    - aiohttp >=3.9
+    - multidict >=6.0.5
+    - yarl >=1.9.3
+
+tests:
+  - python:
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+      imports:
+        - tiny_retriever
+      pip_check: true
+
+about:
+  summary: Asynchronous web requests made easy
+  license: MIT
+  license_file: LICENSE
+  homepage: https://cheginit.github.io/tiny-retriever
+  documentation: https://cheginit.github.io/tiny-retriever
+  repository: https://github.com/cheginit/tiny-retriever
+
+extra:
+  recipe-maintainers:
+    - cheginit
